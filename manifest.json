@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Foco",
+  "version": "0.1.0",
+  "description": "Bloqueia sites e caminhos de URL com limite de tempo diário e janelas de horário permitido.",
+  "permissions": ["declarativeNetRequest", "storage", "alarms", "tabs", "idle"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Foco",
+    "default_popup": "pages/popup.html"
+  },
+  "options_page": "pages/options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["lib/match.js", "content/spa-guard.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pages/blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

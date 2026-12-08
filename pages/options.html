@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Foco — Regras</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    main { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    section { margin-bottom: 2rem; }
+    .rule {
+      display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem;
+      border: 1px solid var(--border); border-radius: 8px; margin-bottom: .5rem;
+    }
+    .rule.disabled { opacity: .55; }
+    .rule .info { flex: 1; min-width: 0; }
+    .rule .name { font-weight: 600; }
+    .rule .pattern { font-family: ui-monospace, monospace; font-size: .9em; }
+    form { display: grid; gap: .9rem; }
+    label.field { display: grid; gap: .25rem; }
+    input[type=text], input[type=number], input[type=time] {
+      font: inherit; padding: .35rem .5rem; border: 1px solid var(--border);
+      border-radius: 6px; background: transparent; color: inherit;
+    }
+    fieldset { border: 1px solid var(--border); border-radius: 8px; }
+    fieldset label { display: inline-flex; gap: .3rem; margin-right: 1rem; }
+    .window-row { display: flex; gap: .5rem; align-items: center; margin-bottom: .4rem; }
+    #errors { color: var(--danger); margin: 0; padding-left: 1.2rem; }
+    #errors:empty { display: none; }
+    .danger { color: var(--danger); }
+    pre { background: rgba(127,127,127,.12); padding: .75rem; border-radius: 6px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Regras</h1>
+      <div id="list"></div>
+    </section>
+
+    <section>
+      <h2 id="form-title">Nova regra</h2>
+      <form id="rule-form" novalidate>
+        <label class="field">Nome (opcional)
+          <input type="text" name="label" placeholder="ex.: YouTube Shorts">
+        </label>
+
+        <label class="field">Domínio ou caminho
+          <input type="text" name="pattern" placeholder="instagram.com ou youtube.com/shorts" autocomplete="off">
+          <small id="pattern-preview" class="muted"></small>
+        </label>
+
+        <fieldset>
+          <legend>Modo</legend>
+          <label><input type="radio" name="mode" value="always" checked> Sempre bloquear</label>
+          <label><input type="radio" name="mode" value="limit"> Limite diário</label>
+          <label><input type="radio" name="mode" value="schedule"> Horários permitidos</label>
+          <label><input type="radio" name="mode" value="both"> Limite + horários</label>
+        </fieldset>
+
+        <label class="field" id="limit-field">Minutos por dia
+          <input type="number" name="limit" min="1" max="1440" step="1" value="30">
+        </label>
+
+        <div id="windows-field">
+          <div class="muted" style="margin-bottom:.4rem">Janelas em que o site fica liberado:</div>
+          <div id="windows"></div>
+          <button type="button" id="add-window">+ janela</button>
+        </div>
+
+        <ul id="errors"></ul>
+
+        <div>
+          <button type="submit" class="primary" id="submit">Adicionar regra</button>
+          <button type="button" id="cancel" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <details>
+      <summary class="muted">Storage (depuração)</summary>
+      <pre id="dump"></pre>
+    </details>
+  </main>
+
+  <script src="../lib/time.js"></script>
+  <script src="../lib/match.js"></script>
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

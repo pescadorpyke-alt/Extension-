@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Foco</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body { width: 340px; padding: 12px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; }
+    #rules { margin: .75rem 0; display: grid; gap: .5rem; }
+    .rule { border: 1px solid var(--border); border-radius: 8px; padding: .5rem .65rem; }
+    .rule.counting { border-color: var(--accent); }
+    .top { display: flex; justify-content: space-between; gap: .5rem; }
+    .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .state { white-space: nowrap; font-size: .9em; }
+    .state.blocked { color: var(--danger); }
+    .state.free { color: var(--ok); }
+    .usage { font-size: .85em; margin-top: .25rem; }
+    .bar { height: 4px; background: rgba(127,127,127,.25); border-radius: 2px; margin-top: .35rem; overflow: hidden; }
+    .bar > div { height: 100%; background: var(--accent); }
+    .bar.full > div { background: var(--danger); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Foco</h1>
+    <span class="muted" id="today"></span>
+  </header>
+  <div id="rules" class="muted">Carregando…</div>
+  <button id="open-options" class="primary">Gerenciar regras</button>
+
+  <!-- MV3 proíbe <script> inline: todo JS fica em arquivos. -->
+  <script src="../lib/time.js"></script>
+  <script src="../lib/match.js"></script>
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/usage.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

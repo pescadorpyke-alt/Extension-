@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Bloqueado — Foco</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    main { max-width: 560px; margin: 18vh auto; padding: 0 1rem; text-align: center; }
+    h1 { font-size: 2rem; }
+    .pattern { font-family: ui-monospace, monospace; }
+    #until { font-size: 1.2rem; margin-top: 1rem; }
+    #back { margin-top: 1.5rem; }
+    #back a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Bloqueado</h1>
+    <p><strong id="rule-name">—</strong> <span id="rule-pattern" class="pattern muted"></span></p>
+    <p id="reason" class="muted"></p>
+    <p id="until"></p>
+    <p id="back" hidden></p>
+  </main>
+
+  <script src="../lib/time.js"></script>
+  <script src="../lib/match.js"></script>
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

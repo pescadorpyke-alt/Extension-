@@ -1,0 +1,26 @@
+:root {
+  --bg: #fafafa;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --accent: #2f6feb;
+  --danger: #cf222e;
+  --ok: #1a7f37;
+  --border: #d0d7de;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --border: #30363d; }
+}
+body { margin: 0; }
+/* Sem isto, um "display: grid/flex" do autor vence o atributo hidden. */
+[hidden] { display: none !important; }
+h1, h2 { margin: 0 0 .5rem; }
+.muted { color: var(--muted); }
+button {
+  font: inherit; padding: .4rem .8rem; border: 1px solid var(--border);
+  border-radius: 6px; background: transparent; color: inherit; cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+code { font-size: .9em; }
